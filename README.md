@@ -1,7 +1,7 @@
 # MpowerUtil
 
-Windows 장애 분석에 자주 쓰는 **프로세스 조회·종료·즉시 덤프**와 **크래시 덤프 자동 수집 설정**을
-할 수 있는 관리자용 유틸리티입니다.
+Windows 장애 분석에 자주 쓰는 **프로세스 조회·종료·즉시 덤프**, **창·UI 요소 정보 확인**,
+**크래시 덤프 자동 수집 설정**을 할 수 있는 관리자용 유틸리티입니다.
 
 [English](#english)
 
@@ -28,8 +28,28 @@ Windows 장애 분석에 자주 쓰는 **프로세스 조회·종료·즉시 덤
   ([◎ 윈도우로 찾기] 를 누른 채 대상 창 위로 끌어 놓기).
 - 항목을 더블 클릭하면 원본 파일명·제품 이름·파일 버전·**디지털 서명자**(카탈로그 서명 포함)·
   패키지명·명령줄 등 상세 정보를 볼 수 있습니다. 값은 복사할 수 있습니다.
+- 상세 정보 창의 **[로드된 DLL]** 로 그 프로세스에 올라온 DLL 의 이름·설명·회사·경로를 볼 수 있습니다.
 - **[덤프 저장]** 으로 선택한 프로세스의 미니/전체 덤프를 생성할 수 있습니다.
 - **[프로세스 종료] · [자식까지 종료]** 로 강제 종료합니다.
+
+### [윈도우] 탭
+
+![윈도우 탭](Screenshots/window.png)
+
+- 화면의 창을 **부모-자식 트리**로 표시하고, 창 하나를 골라 핸들·제목·**클래스명**·스타일·소유 프로세스를 봅니다.
+- [◎ 윈도우 찾기] 를 누른 채 창이나 **컨트롤** 위로 끌어 놓거나, 핸들(16진수)·제목·클래스명으로 찾을 수 있습니다.
+
+### [UI Automation] 탭
+
+![UI Automation 탭](Screenshots/ui-automation.png)
+
+- [◎ 요소 찾기] 로 가리킨 **UI 요소**의 이름·컨트롤 종류·AutomationId·클래스·값·지원 패턴·프레임워크와,
+  최상위 창에서 그 요소까지의 **조상 경로**를 보여 줍니다.
+- 창 핸들이 없는 WPF · UWP · 브라우저 안쪽의 버튼·입력란을 확인할 때 씁니다.
+
+### [정보 복사] · [정보 저장] — 세 탭 공통
+
+- [프로세스] · [윈도우] · [UI Automation] 탭에서 선택한 대상의 정보를 **텍스트로 복사하거나 파일로 저장**합니다.
 
 ### [시스템 덤프] 탭
 
@@ -65,8 +85,8 @@ Windows 장애 분석에 자주 쓰는 **프로세스 조회·종료·즉시 덤
 ## English
 
 **MpowerUtil** is an administrator utility for Windows troubleshooting that provides
-**process inspection, termination and on-demand dumps** and **automatic crash dump settings**.
-The user interface is in Korean.
+**process inspection, termination and on-demand dumps**, **window and UI element inspection**
+and **automatic crash dump settings**. The user interface is in Korean.
 
 ### Download
 
@@ -89,8 +109,25 @@ Download `MpowerUtil_vX.Y.Z.W.zip` from [Releases](../../releases/latest) and ex
   (press and hold the finder button, then drag it onto the target window).
 - Double-click an item to see details such as the original file name, product name, file version,
   **digital signer** (including catalog signatures), package name and command line. All values can be copied.
+- **Loaded DLLs** in the details window lists the name, description, company and path of every DLL loaded by the process.
 - **Save Dump** creates a mini or full dump of the selected process.
 - **Terminate** and **Terminate with children** force-close processes.
+
+#### Window tab
+
+- Shows on-screen windows as a **parent-child tree** and displays the handle, title, **class name**, styles
+  and owning process of the selected window.
+- Find a window or **control** by dragging the finder onto it, or by handle (hex), title or class name.
+
+#### UI Automation tab
+
+- Shows the name, control type, AutomationId, class, value, supported patterns and framework of the **UI element**
+  you point at with the finder, together with its **ancestor path** from the top-level window.
+- Useful for inspecting buttons and text boxes inside WPF, UWP and browser windows that have no window handle of their own.
+
+#### Copy Info / Save Info — common to the three tabs
+
+- On the Process, Window and UI Automation tabs, **copies the information about the selected item as text, or saves it to a file**.
 
 #### System Dump tab
 
