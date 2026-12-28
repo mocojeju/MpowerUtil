@@ -1,7 +1,7 @@
 # MpowerUtil
 
 Windows 장애 분석에 자주 쓰는 **프로세스 조회·종료·즉시 덤프**, **창·UI 요소 정보 확인**,
-**크래시 덤프 자동 수집 설정**을 할 수 있는 관리자용 유틸리티입니다.
+**크래시 덤프 자동 수집 설정**, **프로세스 종료 감시**를 할 수 있는 관리자용 유틸리티입니다.
 
 [English](#english)
 
@@ -68,9 +68,21 @@ Windows 장애 분석에 자주 쓰는 **프로세스 조회·종료·즉시 덤
   (`LocalDumps`). 덤프 폴더·보관 개수·덤프 종류를 실행 파일별로 지정할 수 있고, 재부팅 없이 바로 적용됩니다.
 - **[덤프 폴더 열기] · [WER 보고서 열기]** 로 남은 덤프와 오류 보고서 폴더를 열 수 있습니다.
 
+### [프로세스 종료 감시] 탭
+
+![프로세스 종료 감시 탭](Screenshots/process-exit.png)
+
+- 지정한 실행 파일이 **언제, 어떤 프로세스에 의해, 어떤 종료 코드로** 종료되었는지 기록하게 합니다.
+  크래시 흔적 없이 사라지는 프로그램의 원인을 찾을 때 씁니다.
+- Windows 기본 기능(Silent Process Exit)을 사용합니다. 재부팅 없이 바로 적용되고, MpowerUtil 을 닫아도 감시가 계속됩니다.
+- 남은 기록은 **이벤트 뷰어를 열지 않고** 바로 볼 수 있습니다. 다른 프로세스가 강제 종료한 기록만 골라 볼 수 있고,
+  감시 설정과 종료 기록을 텍스트로 복사하거나 파일로 저장할 수 있습니다.
+- 크래시로 종료되거나 드라이버가 종료시킨 것은 기록되지 않습니다. 원인을 찾은 뒤에는 **[감시 해제]** 를 눌러 주십시오.
+
 ## 주의
 
 - 프로세스 강제 종료와 메모리 덤프 기능 때문에 일부 백신·EDR 제품이 경고할 수 있습니다.
+- [프로세스 종료 감시] 는 레지스트리의 `Image File Execution Options` 를 변경하므로 보안 제품이 경고할 수 있습니다.
 
 ## 라이선스
 
@@ -85,8 +97,8 @@ Windows 장애 분석에 자주 쓰는 **프로세스 조회·종료·즉시 덤
 ## English
 
 **MpowerUtil** is an administrator utility for Windows troubleshooting that provides
-**process inspection, termination and on-demand dumps**, **window and UI element inspection**
-and **automatic crash dump settings**. The user interface is in Korean.
+**process inspection, termination and on-demand dumps**, **window and UI element inspection**,
+**automatic crash dump settings** and **process exit monitoring**. The user interface is in Korean.
 
 ### Download
 
@@ -142,9 +154,19 @@ Download `MpowerUtil_vX.Y.Z.W.zip` from [Releases](../../releases/latest) and ex
   (`LocalDumps`). The dump folder, number of dumps to keep and dump type can be set per executable, and take effect without a reboot.
 - **Open Dump Folder** and **Open WER Reports** open the folders that hold the collected dumps and error reports.
 
+#### Process Exit Monitor tab
+
+- Records **when, by which process and with what exit code** the specified executables were terminated.
+  Useful for finding out why a program disappears without leaving a crash record.
+- Uses a built-in Windows feature (Silent Process Exit). It takes effect without a reboot, and monitoring continues after MpowerUtil is closed.
+- Shows the records **without opening Event Viewer**. You can list only the processes that were terminated by another process,
+  and copy the monitoring settings and exit records as text or save them to a file.
+- Processes that crash or are terminated by a driver are not recorded. **Stop monitoring** once you have found the cause.
+
 ### Notes
 
 - Some antivirus or EDR products may warn about this tool because it can terminate processes and write memory dumps.
+- The Process Exit Monitor tab changes `Image File Execution Options` in the registry, which security products may also flag.
 
 ### License
 
